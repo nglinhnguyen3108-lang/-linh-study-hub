@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGỌC'S STUDY HUB – Học kỳ 2026</title>
+<style>
+:root {
+  --navy:#172554;
+  --blue:#3157c8;
+  --light:#f4f6fc;
+  --muted:#64748b;
+  --white:#ffffff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:#1e293b;
+}
+header {
+  background:linear-gradient(120deg,#172554,#3157c8);
+  color:white;
+  padding:30px 7%;
+}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo {font-size:14px;letter-spacing:2px;font-weight:bold;}
+.year {font-size:13px;background:#ffffff22;padding:9px 14px;border-radius:20px;}
+header h1 {font-size:clamp(26px,4vw,40px);margin:38px 0 10px;}
+header p {color:#dbeafe;line-height:1.6;margin:0;}
+.container {max-width:1150px;margin:30px auto;padding:0 20px;}
+.section-title {font-size:21px;margin:30px 0 16px;color:var(--navy);}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.stat,.subject,.panel {
+  background:white;
+  border:1px solid #e5eaf4;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 5px 18px #17255408;
+}
+.stat strong {display:block;font-size:27px;color:var(--blue);margin-bottom:5px;}
+.stat span {font-size:13px;color:var(--muted);}
+.progress-bg {height:9px;background:#e8edf7;border-radius:20px;overflow:hidden;margin-top:14px;}
+.progress-fill {height:100%;width:0;background:#4169e1;border-radius:20px;transition:.3s;}
+.subjects {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.subject {
+  cursor:pointer;
+  transition:.2s;
+  text-align:left;
+  color:inherit;
+  font:inherit;
+  min-height:155px;
+}
+.subject:hover {transform:translateY(-3px);border-color:#9aafea;box-shadow:0 10px 24px #17255412;}
+.subject .number {font-size:12px;color:var(--blue);font-weight:bold;letter-spacing:1px;}
+.subject h3 {font-size:16px;line-height:1.45;margin:13px 0 8px;}
+.subject p {font-size:13px;color:var(--muted);margin:0;}
+.subject .arrow {float:right;color:var(--blue);}
+.panel {margin-top:24px;}
+.panel h2 {margin-top:0;color:var(--navy);font-size:19px;}
+.panel p {color:var(--muted);line-height:1.7;font-size:14px;}
+.note {background:#eff6ff;border-radius:10px;padding:14px;color:#1e40af!important;}
+footer {text-align:center;padding:30px 15px;color:#94a3b8;font-size:12px;}
+button:focus-visible {outline:3px solid #93c5fd;outline-offset:3px;}
+@media(max-width:750px) {
+  .subjects {grid-template-columns:repeat(2,1fr);}
+  .stats {grid-template-columns:1fr;}
+}
+@media(max-width:450px) {
+  .subjects {grid-template-columns:1fr;}
+  header {padding:25px 20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topline">
+    <div class="logo">NGỌC'S STUDY HUB</div>
+    <div class="year">HỌC KỲ 2026</div>
+  </div>
+  <h1>Chào mừng đến với góc học tập!</h1>
+  <p>Hệ thống tài liệu – luyện tập – theo dõi tiến độ ôn thi<br>
+  Học tập có kế hoạch, ôn tập có phương pháp.</p>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Tổng quan học tập</h2>
+  <section class="stats">
+    <div class="stat">
+      <strong>7</strong>
+      <span>Môn học</span>
+    </div>
+    <div class="stat">
+      <strong id="doneCount">0</strong>
+      <span>Môn đã bắt đầu ôn tập</span>
+    </div>
+    <div class="stat">
+      <strong id="percent">0%</strong>
+      <span>Tiến độ đánh dấu hoàn thành</span>
+      <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Thư viện 7 môn học</h2>
+  <section class="subjects" id="subjectList"></section>
+
+  <section class="panel" id="detail">
+    <h2>📚 Khu vực học tập</h2>
+    <p>Chọn một môn học phía trên để mở khu vực tài liệu và ôn tập của môn đó.</p>
+    <p class="note">Tài liệu sẽ được bổ sung từ file gốc bạn cung cấp. Website không tự tạo nội dung thay thế tài liệu giảng viên.</p>
+  </section>
+
+  <section class="panel">
+    <h2>📌 Cách sử dụng</h2>
+    <p>1. Chọn môn học để mở khu vực học tập.</p>
+    <p>2. Bổ sung tài liệu theo từng chương, bài hoặc chủ đề.</p>
+    <p>3. Đánh dấu các môn đã bắt đầu ôn để theo dõi tiến độ.</p>
+    <p>4. Tiến độ hiện tại được lưu trên trình duyệt đang sử dụng.</p>
+    <p class="note">Lưu ý: dữ liệu tiến độ ở phiên bản đầu được lưu trên thiết bị/trình duyệt này, chưa tự đồng bộ sang thiết bị khác.</p>
+  </section>
+</main>
+
+<footer>NGỌC'S STUDY HUB · HỌC KỲ 2026</footer>
+
+<script>
+const subjects = [
+  "Hán ngữ thương mại (Nghe)",
+  "Hán ngữ thương mại (Nói)",
+  "Tiếng Hàn cho công ty và văn phòng",
+  "Khái quát thương mại đối ngoại Trung Quốc",
+  "Dịch vụ thương mại",
+  "Hán ngữ thương mại (Viết)",
+  "Tiếng Hán cho công ty và văn phòng"
+];
+
+let completed = JSON.parse(localStorage.getItem("ngocStudyCompleted") || "[]");
+
+function render() {
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  subjects.forEach((name,index) => {
+    const card = document.createElement("button");
+    card.className = "subject";
+    card.type = "button";
+
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = "MÔN HỌC " + String(index+1).padStart(2,"0");
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const status = document.createElement("p");
+    status.textContent = completed.includes(index) ? "✓ Đã bắt đầu ôn tập" : "Chưa bắt đầu ôn tập";
+
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "→";
+
+    card.append(number,title,status,arrow);
+    card.addEventListener("click",() => openSubject(index));
+    list.appendChild(card);
+  });
+
+  document.getElementById("doneCount").textContent = completed.length;
+  const percent = Math.round(completed.length / 7 * 100);
+  document.getElementById("percent").textContent = percent + "%";
+  document.getElementById("progress").style.width = percent + "%";
+}
+
+function openSubject(index) {
+  const panel = document.getElementById("detail");
+  panel.innerHTML = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "📖 " + subjects[index];
+
+  const description = document.createElement("p");
+  description.textContent = "Khu vực này sẽ chứa tài liệu gốc, bài học, câu hỏi và phần luyện tập của môn học.";
+
+  const status = document.createElement("p");
+  status.textContent = completed.includes(index)
+    ? "Trạng thái: Đã bắt đầu ôn tập"
+    : "Trạng thái: Chưa bắt đầu ôn tập";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = completed.includes(index)
+    ? "Bỏ đánh dấu bắt đầu ôn"
+    : "Đánh dấu đã bắt đầu ôn";
+  button.style.cssText = "padding:12px 18px;border:0;border-radius:9px;background:#3157c8;color:white;cursor:pointer;font-weight:bold";
+
+  button.addEventListener("click",() => {
+    if(completed.includes(index)) {
+      completed = completed.filter(item => item !== index);
+    } else {
+      completed.push(index);
+    }
+    localStorage.setItem("ngocStudyCompleted",JSON.stringify(completed));
+    render();
+    openSubject(index);
+  });
+
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "Chưa có tài liệu được nhập vào môn này. Chúng ta sẽ bổ sung từ file học tập thực tế của bạn.";
+
+  panel.append(heading,description,status,button,note);
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+render();
+</script>
+</body>
+</html>
